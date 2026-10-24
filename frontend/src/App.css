@@ -1,0 +1,173 @@
+:root {
+  --ink: #e9e7df;
+  --sub: #a3a192;
+  --paper: #15140f;
+  --card: #1d1c16;
+  --line: #312f26;
+  --accent: #c98a3e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mark {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mark span {
+  color: var(--sub);
+  font-weight: 400;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .layout { flex-direction: column; }
+  aside { width: 100% !important; border-right: none !important; border-bottom: 1px solid var(--line); }
+}
+
+aside {
+  width: 250px;
+  flex-shrink: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-right: 1px solid var(--line);
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+.field select, .field input {
+  width: 100%;
+  padding: 9px 10px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 13.5px;
+}
+
+.field select:focus, .field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.state {
+  color: var(--sub);
+  font-size: 14px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.user {
+  align-self: flex-end;
+  max-width: 70%;
+  background: var(--accent);
+  color: #15140f;
+  padding: 12px 16px;
+  border-radius: 14px 14px 2px 14px;
+  font-size: 14px;
+}
+
+.assistant {
+  align-self: flex-start;
+  max-width: 80%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  border-radius: 2px 14px 14px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.queryrow {
+  display: flex;
+  gap: 10px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.queryrow input {
+  flex: 1;
+  padding: 12px 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+
+.queryrow input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.queryrow button {
+  padding: 0 22px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #15140f;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.queryrow button:disabled {
+  opacity: .5;
+  cursor: default;
+}

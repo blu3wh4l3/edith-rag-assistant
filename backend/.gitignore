@@ -1,0 +1,20 @@
+# .gitignore
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Regenerable derived data — rebuildable from data/raw/
+data/db/
+
+# Secrets (once you add API keys for Stage 3)
+.env
+
+# Editor/OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Scratch/testing files
+scratch.py
+check_chroma.py
