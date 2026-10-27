@@ -9,6 +9,7 @@ function App() {
   const [topK, setTopK] = useState(5)
   const [messages, setMessages] = useState([])
   const [isLoading, setIsLoading] = useState(false)
+  const [mode, setMode] = useState('ask')
 
   async function handleSearch() {
     const trimmedQuery = query.trim()
@@ -18,13 +19,26 @@ function App() {
     setMessages((prev) => [...prev, { role: 'user', text: trimmedQuery }])
 
     try {
-      const data = await searchKnowledgeBase({
+      if(mode=='search'){
+        const data = await searchKnowledgeBase({
         query: trimmedQuery,
         vulnType,
         contentType,
         topK,
       })
       setMessages((prev) => [...prev, { role: 'assistant', results: data.results }])
+      }
+
+      else if(mode == 'ask'){
+        const data = await askLLM({
+        query: trimmedQuery,
+        vulnType,
+        contentType,
+        topK,
+      })
+      setMessages((prev) => [...prev, { role: 'assistant', answer: data.answer, sources: data.sources }])
+      }
+      
     } catch (err) {
       setMessages((prev) => [...prev, { role: 'error', text: err.message }])
     } finally {
@@ -92,12 +106,16 @@ function App() {
           </div>
 
           <div className="queryrow">
+            <div className="mode-toggle">
+              <button className={mode === 'ask' ? 'active' : ''} onClick={() => setMode('ask')}>Ask</button>
+              <button className={mode === 'search' ? 'active' : ''} onClick={() => setMode('search')}>Search</button>
+            </div>
             <input
               type="text"
               placeholder="Search your knowledge base…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              onKeyDown={(e) => {e.key === 'Enter'; handleSearch() }}
               disabled={isLoading}
             />
             <button onClick={handleSearch} disabled={isLoading}>

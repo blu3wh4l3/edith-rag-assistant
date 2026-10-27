@@ -108,3 +108,74 @@ if (msg.role === 'assistant') {
   gap: 8px;
 }
 ```
+
+
+# Commands to stsrtup
+
+Backend
+
+```shell
+cd .\backend\
+chroma run  chroma/config.yaml
+uvicorn src.api.main:app --reload
+
+```
+
+Frontend
+
+```shell
+npm run dev
+
+```
+
+# Actual RAG with LLM model
+
+```python
+# src/rag/assistant.py
+import ollama
+from src.search.query import semantic_search
+
+OLLAMA_MODEL = "llama3.1:8b"
+
+def build_context(results):
+    """Turn retrieved chunks into a single context block for the prompt."""
+    blocks = []
+    for r in results:
+        blocks.append(f"[Source: {r['title']} — {r['section']}]\n{r['text']}")
+    return "\n\n---\n\n".join(blocks)
+
+
+def build_prompt(question, context):
+    return f"""Answer the question using ONLY the context below. If the context doesn't contain enough information to answer, say so clearly rather than guessing.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:"""
+
+
+def answer_question(question, vuln_type=None, content_type=None, top_k=5):
+    results = semantic_search(question, vuln_type=vuln_type, content_type=content_type, top_k=top_k)
+
+    if not results:
+        return {
+            "answer": "I couldn't find anything in the knowledge base relevant to this question.",
+            "sources": [],
+        }
+
+    context = build_context(results)
+    prompt = build_prompt(question, context)
+
+    response = ollama.chat(
+        model=OLLAMA_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    return {
+        "answer": response["message"]["content"],
+        "sources": results,
+    }
+
+```

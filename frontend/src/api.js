@@ -1,6 +1,6 @@
 // src/api.js
 
-const API_BASE = 'http://127.0.0.1:8001'
+const API_BASE = 'http://127.0.0.1:8000'
 
 export async function searchKnowledgeBase({ query, vulnType, contentType, topK }) {
   const response = await fetch(`${API_BASE}/search`, {
@@ -21,3 +21,10 @@ export async function searchKnowledgeBase({ query, vulnType, contentType, topK }
 
   return response.json()
 }
+
+// searchKnowledgeBase
+// askLLM
+
+// OnSubmit check if its ask or search mode
+// if search mode then call search knowledgebase and do the usual semantic search part
+// if ask mode, then  call the LLM with the searchknowldgebase result and a prompt
